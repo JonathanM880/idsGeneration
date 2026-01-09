@@ -1,0 +1,39 @@
+<persistence xmlns="http://xmlns.jcp.org/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/persistence
+             http://xmlns.jcp.org/xml/ns/persistence/persistence_2_1.xsd"
+             version="2.1">
+
+    <persistence-unit name="avanzada">
+        <description>Persistence unit for Hibernate User Guide</description>
+        <class>com.avanzada.db.Book</class>
+        <class>com.avanzada.db.Author</class>
+        <class>com.avanzada.db.Inventory</class>
+        <class>com.avanzada.db.Customer</class>
+        <class>com.avanzada.db.PurchaseOrder</class>
+        <class>com.avanzada.db.LineItem</class>
+        <properties>
+            <property name="jakarta.persistence.jdbc.driver"
+                      value="org.postgresql.Driver"/>
+            <property name="jakarta.persistence.jdbc.url"
+                      value="jdbc:postgresql://localhost:5432/ejercicioIdsPrueba"/>
+            <property name="jakarta.persistence.jdbc.user"
+                      value="postgres"/>
+            <property name="jakarta.persistence.jdbc.password"
+                      value="SuarezPostgres"/>
+            <!--            Generacion ddl-->
+            <property name="jakarta.persistence.schema-generation.scripts.action" value="create"/>
+            <property name="jakarta.persistence.schema-generation.scripts.create-target" value="miBase.sql"/>
+            <property name="jakarta.persistence.schema-generation.database.action" value="create"/>
+
+            <property name="hibernate.show_sql"
+                      value="true"/>
+            <property name="hibernate.format_sql"
+                      value="true"/>
+            <property name="hibernate.highlight_sql"
+                      value="update"/>
+        </properties>
+
+    </persistence-unit>
+
+</persistence>
